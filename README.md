@@ -25,7 +25,7 @@ Have fun!
 
 | Mod Version | Among Us - Version | Link |
 |-------------|---------------------|------|
-| v1.0.0      | v19 | [Download](https://github.com/3X3CODE/NarratorMod/releases/download/latest/NarratorMod.dll) |
+| v1.0.0      | v19 | [Download](https://github.com/3X3CODE/NarratorMod/releases/latest/download/NarratorMod.dll) |
 
 ---
 
