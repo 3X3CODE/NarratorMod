@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using Reactor.Utilities.Attributes;
 using BepInEx.Unity.IL2CPP.Utils;
+using Il2CppInterop.Runtime.Attributes;
 using NarratorMod.Extensions;
 using NarratorMod.Assets;
 using TMPro;
@@ -20,6 +21,7 @@ public class SubtitleManager : MonoBehaviour
     public static GameObject? SubtitleContainer;
     public static TextMeshPro? NarratorTMP;
     public static TextMeshPro? TextTMP;
+    public static SpriteRenderer? Bg;
     
     public static Vector3 DefaultPos { get; set; } = new Vector3(0f, -1.5f, -500);
     public static Vector3 DefaultScale { get; set; } = new Vector3(0.1f, 0.1f, 0.1f);
@@ -37,16 +39,20 @@ public class SubtitleManager : MonoBehaviour
         SubtitleContainer = Instantiate(PresetAssets.SubtitlePrefab, transform);
         NarratorTMP = SubtitleContainer.transform.Find("NarratorTMP").GetComponent<TextMeshPro>();
         TextTMP = SubtitleContainer.transform.Find("TextTMP").GetComponent<TextMeshPro>();
+        Bg = SubtitleContainer.transform.Find("Background").GetComponent<SpriteRenderer>();
         NarratorTMP.gameObject.layer = LayerMask.NameToLayer("UI");
         TextTMP.gameObject.layer = LayerMask.NameToLayer("UI");
+        
         var exampleText = HudManager.Instance.roomTracker.text;
         TextTMP.font = NarratorTMP.font = exampleText.font;
         TextTMP.fontMaterial = NarratorTMP.fontMaterial = new Material(exampleText.fontMaterial);
+        
         ResetState();
     }
 
-    public void StartSubtitle(string text, string narrator, float duration, ISubtitle? subtitle = null)
+    public void StartSubtitle(string text, string narrator, float duration)
     {
+        ISubtitle? subtitle = SubtitleRegistry.ActiveSubtitle;
         subtitle ??= LastSubtitle;
         if (subtitle == null) return;
         
@@ -59,9 +65,10 @@ public class SubtitleManager : MonoBehaviour
         this.StartCoroutine(EndSubtitleCoroutine());
     }
 
+    [HideFromIl2Cpp]
     public IEnumerator StartSubtitleCoroutine(ISubtitle subtitle, string text, string author)
     {
-        if (SubtitleContainer == null || NarratorTMP == null || TextTMP == null) yield break;
+        if (SubtitleContainer == null || NarratorTMP == null || TextTMP == null || Bg == null) yield break;
 
         LastSubtitle = subtitle;
         
@@ -71,11 +78,9 @@ public class SubtitleManager : MonoBehaviour
         
         this.StartCoroutine(subtitle.TransitionIn(SubtitleContainer));
         yield return this.StartCoroutine(subtitle.TextAnimation(text, TextTMP));
-        //yield return new WaitForSeconds(duration);
-        //yield return this.StartCoroutine(subtitle.TransitionOut(SubtitleContainer));
-        //ResetState();
     }
     
+    [HideFromIl2Cpp]
     public IEnumerator EndSubtitleCoroutine()
     {
         if (SubtitleContainer == null || LastSubtitle == null) yield break;
@@ -94,5 +99,11 @@ public class SubtitleManager : MonoBehaviour
         SubtitleContainer.SetActive(false);
         SubtitleContainer.transform.localScale = DefaultScale;
         SubtitleContainer.transform.localPosition = DefaultPos;
+    }
+
+    public void Dispose()
+    {
+        if (SubtitleRoutine != null) StopCoroutine(SubtitleRoutine);
+        Destroy(gameObject);
     }
 }

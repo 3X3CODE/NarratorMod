@@ -32,10 +32,7 @@ public class NarratorRegistry
     public static void SetActiveNarrator(INarrator narrator)
     {
         ActiveNarrator = narrator;
-        if (SettingsManager.Instance != null)
-        {
-            SettingsManager.Instance.UpdateNarrator(ActiveNarrator);
-        }
+        if (SettingsManager.Instance != null) SettingsManager.Instance.UpdateNarrator();
         Logger<NarratorModPlugin>.Info($"Set active narrator : {narrator.Name}");
     }
     
@@ -109,7 +106,8 @@ public class NarratorRegistry
     public static void TriggerEvent(string eventKey, int priority = 0)
     {
         if (ActiveNarrator == null) return;
-
+        if (!eventKey.Contains("voice-trial") && ShipStatus.Instance == null) return;
+        
         NarrationEntryNormal? clip = ActiveNarrator.GetEntry(eventKey);
         if (clip == null)
         {
@@ -118,5 +116,18 @@ public class NarratorRegistry
         }
 
         NarrationManager.Enqueue(clip, priority);
+    }
+
+    public static void Dispose()
+    {
+        foreach (var narrator in RegisteredNarrators)
+        {
+            narrator.Database.Dispose();
+        }
+        
+        RegisteredNarrators.Clear();
+        ActiveNarrator = null;
+        AllLanguages.Clear();
+        ActiveLanguage = null;
     }
 }

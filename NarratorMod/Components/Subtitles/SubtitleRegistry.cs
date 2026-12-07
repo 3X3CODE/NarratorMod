@@ -72,4 +72,9 @@ public class SubtitleRegistry
             }
         }
     }
+
+    public static void Dispose()
+    {
+        RegisteredSubtitles.Clear();
+    }
 }

@@ -4,15 +4,18 @@ using HarmonyLib;
 using Il2CppInterop.Runtime.Injection;
 using NarratorMod.API;
 using NarratorMod.Assets;
+using NarratorMod.Components;
+using NarratorMod.Components.Settings;
 using NarratorMod.Components.Subtitles;
 using NarratorMod.Conditions;
+using NarratorMod.Credits;
 using NarratorMod.Narrators;
 using Reactor;
 using Reactor.Utilities;
 
 // welcome to narrator mod version 3
 
-// im having an aneurism <3
+// im having an aneurism <33
 
 namespace NarratorMod;
 
@@ -42,5 +45,21 @@ public class NarratorModPlugin : BasePlugin
         ReactorCredits.Register(Name, Version, IsDevBuild, ReactorCredits.AlwaysShow);
         
         Log.LogMessage($"{Name} {Version} loaded successfully");
+    }
+
+    // only exists to test out my hot reloading tool
+    public override bool Unload()
+    {
+        Harmony.UnpatchSelf();
+        NarrationManager.Dispose();
+        NarratorRegistry.Dispose();
+        AssetManager.Dispose();
+        if (SettingsManager.Instance != null) SettingsManager.Instance.Dispose();
+        if (SubtitleManager.Instance != null) SubtitleManager.Instance.Dispose();
+        SubtitleRegistry.Dispose();
+        if (RadioConsole.Instance != null) RadioConsole.Instance.Dispose();
+        ConditionManager.Dispose();
+        if (CreditsScreenManager.Instance != null) CreditsScreenManager.Instance.Dispose();
+        return true;
     }
 }

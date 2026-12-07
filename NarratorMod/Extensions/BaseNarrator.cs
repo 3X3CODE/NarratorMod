@@ -1,5 +1,4 @@
-﻿using System.Reflection;
-using NarratorMod.API;
+﻿using NarratorMod.API;
 using NarratorMod.Assets;
 using Reactor.Utilities;
 using Reactor.Utilities.Extensions;

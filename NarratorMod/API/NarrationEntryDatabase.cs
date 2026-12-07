@@ -4,9 +4,9 @@ namespace NarratorMod.API;
 
 public class NarrationEntryDatabase
 {
-    private readonly Dictionary<string, NarrationEntryNormal> _entriesByExactKey = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, List<NarrationEntryNormal>> _groupedEntries = new(StringComparer.OrdinalIgnoreCase);
-    private readonly Random _random = new();
+    private Dictionary<string, NarrationEntryNormal> _entriesByExactKey = new(StringComparer.OrdinalIgnoreCase);
+    private Dictionary<string, List<NarrationEntryNormal>> _groupedEntries = new(StringComparer.OrdinalIgnoreCase);
+    private Random _random = new();
 
     /// <summary>
     /// Adds a populated entry to the database and builds prefix index.
@@ -46,25 +46,30 @@ public class NarrationEntryDatabase
         // Direct match check
         if (_entriesByExactKey.TryGetValue(clean, out var exactMatch))
         {
-            if (exactMatch == null)
-            {
-                Logger<NarratorModPlugin>.Info("exact entry was null");
-            }
-
-            if (exactMatch.ContainsSwearWords != NarratorRegistry.AllowSwear) return null;
-            return exactMatch;
+            if (IsAllowed(exactMatch)) return exactMatch;
         }
 
         // Fall back to prefix group match
         if (_groupedEntries.TryGetValue(clean, out var group) && group.Count > 0)
         {
-            List<NarrationEntryNormal> filteredGroupList =
-                group.Where(item => item.ContainsSwearWords == NarratorRegistry.AllowSwear).ToList();
-            return filteredGroupList[_random.Next(group.Count)];
+            var filtered =
+                group.Where(IsAllowed).ToList();
+
+            if (filtered.Count == 0) return null;
+            return filtered[_random.Next(filtered.Count)];
         }
 
         return null;
     }
+    
+    private static bool IsAllowed(NarrationEntryNormal entry)
+        => NarratorRegistry.AllowSwear || !entry.ContainsSwearWords;
 
     public IReadOnlyCollection<NarrationEntryNormal> GetAllEntries() => _entriesByExactKey.Values;
+
+    public void Dispose()
+    {
+        _entriesByExactKey.Clear();
+        _groupedEntries.Clear();
+    }
 }

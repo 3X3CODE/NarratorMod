@@ -67,4 +67,15 @@ public class AssetManager
 
         return tex;
     }
+
+    public static void Dispose()
+    {
+        foreach (var bundle in LoadedBundles.Values)
+        {
+            if (bundle == null) continue;
+            bundle.Unload(true);
+        }
+        
+        LoadedBundles.Clear();
+    }
 }

@@ -10,18 +10,26 @@ namespace NarratorMod.Components;
 [RegisterInIl2Cpp(new[] { typeof(IUsable) })]
 public class RadioConsole : MonoBehaviour
 {
-    public RadioConsole(IntPtr ptr) : base(ptr) { }
-    
+    public RadioConsole(IntPtr ptr) : base(ptr)
+    {
+    }
+
     private SpriteRenderer _rend;
     private GameObject? _settings;
     private GameObject? _highlight;
+
+    public static RadioConsole? Instance;
 
     public float UsableDistance => 1.5f;
     public float PercentCool => 0;
     public ImageNames UseIcon => ImageNames.UseButton;
 
-    private void Start()
+    private void Awake()
     {
+        if (Instance != null) Destroy(Instance.gameObject);
+        
+        Instance = this;
+        
         _rend = GetComponent<SpriteRenderer>();
         _rend.material = new(LobbyBehaviour.Instance.GetComponentInChildren<OptionsConsole>().Outline.material);
         _highlight = transform.Find("Highlight").gameObject;
@@ -32,7 +40,7 @@ public class RadioConsole : MonoBehaviour
     private void SetOutline(bool isVisible, bool isTargeted)
     {
         if (_rend == null || _highlight == null) return;
-        
+
         _rend.material.SetFloat("_Outline", isVisible ? 1 : 0);
         _rend.material.SetColor("_OutlineColor", Color.white);
         _rend.material.SetColor("AddColor", isTargeted ? Color.white : Color.clear);
@@ -63,7 +71,7 @@ public class RadioConsole : MonoBehaviour
     {
         CanUse(PlayerControl.LocalPlayer.Data, out var canUse, out _);
         if (!canUse) return;
-        
+
         if (_settings == null && HudManager.InstanceExists)
         {
             _settings = Instantiate(PresetAssets.SettingsPanelPrefab, HudManager.Instance.transform);
@@ -72,13 +80,10 @@ public class RadioConsole : MonoBehaviour
             _settings.transform.localScale = new Vector3(0.6f, 0.6f, 1f);
             SetLayerRecursively(_settings.transform, "UI");
         }
+
         if (_settings == null) return;
-        
+
         _settings.SetActive(true);
-        if (SettingsManager.Instance != null && NarratorRegistry.ActiveNarrator != null)
-        {
-            SettingsManager.Instance.UpdateNarrator(NarratorRegistry.ActiveNarrator);
-        }
     }
 
     public void SetLayerRecursively(Transform? target, string layer)
@@ -91,5 +96,10 @@ public class RadioConsole : MonoBehaviour
             child.gameObject.layer = LayerMask.NameToLayer(layer);
             SetLayerRecursively(child, layer);
         }
+    }
+
+    public void Dispose()
+    {
+        Destroy(gameObject);
     }
 }

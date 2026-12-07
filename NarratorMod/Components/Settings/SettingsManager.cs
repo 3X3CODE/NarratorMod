@@ -68,15 +68,8 @@ public class SettingsManager : MonoBehaviour
         playNarratorVoiceButton.OnClick.RemoveAllListeners();
         
         nextNarratorButton.OnClick.AddListener((Action)(NarratorRegistry.NextNarrator));
-        
         previousNarratorButton.OnClick.AddListener((Action)(NarratorRegistry.PreviousNarrator));
-        
         playNarratorVoiceButton.OnClick.AddListener((Action)(PlayTrialAudio));
-
-        if (NarratorRegistry.ActiveNarrator != null)
-        {
-            UpdateNarrator(NarratorRegistry.ActiveNarrator);
-        }
 
         var exampleButton = HudManager.Instance.GameMenu.bugReportPopup.submitButton;
         foreach (var btn in GetComponentsInChildren<PassiveButton>(true))
@@ -89,12 +82,18 @@ public class SettingsManager : MonoBehaviour
         transitionOpen.duration = 0.2f;
         transitionOpen.targetSize = 0.5f;
     }
-    
-    public void PlayTrialAudio()
+
+    public void Start()
     {
-        NarratorRegistry.TriggerEvent("voice-trial");
+        UpdateNarrator();
     }
 
+    public void PlayTrialAudio()
+    {
+        Logger<NarratorModPlugin>.Info("Playing trial audio");
+        NarratorRegistry.TriggerEvent("voice-trial");
+    }
+    
     private void OnEnable()
     {
         ControllerManager.Instance.OpenOverlayMenu("NarratorMenu", null);
@@ -104,8 +103,11 @@ public class SettingsManager : MonoBehaviour
         ControllerManager.Instance.CloseOverlayMenu("NarratorMenu");
     }
 
-    public void UpdateNarrator(INarrator narrator)
+    public void UpdateNarrator()
     {
+        INarrator? narrator = NarratorRegistry.ActiveNarrator;
+        if (narrator == null) return;
+        
         if (narratorNameTMP != null) narratorNameTMP.text = narrator.Name;
         if (narratorGenderTMP != null) narratorGenderTMP.text = narrator.Gender == NarratorGenders.Male ? "MALE" :
         "FEMALE";
@@ -114,7 +116,6 @@ public class SettingsManager : MonoBehaviour
         {
             Sprite? image = narrator.ProfileImage;
             narratorImageRend.sprite = image;
-            //if (image != null) narratorImageRend.sprite = image;
         }
     }
     
@@ -140,5 +141,10 @@ public class SettingsManager : MonoBehaviour
                 option.UpdateValue(SubtitleRegistry.ActiveSubtitle.GetType().Name);
                 break;
         }
+    }
+
+    public void Dispose()
+    {
+        Destroy(gameObject);
     }
 }

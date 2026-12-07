@@ -9,6 +9,7 @@ namespace NarratorMod.Events.Patches;
 public class PlayerControlPatches
 {
     public static SystemTypes LastRoom;
+    public static float TimeSinceKill;
     public static bool IsPlayerOnCard;
 
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.RpcMurderPlayer))]
@@ -18,6 +19,7 @@ public class PlayerControlPatches
         if (didSucceed)
         {
             NarrationEvents.RaiseImpostorEvent(ImpostorEvents.Kill);
+            TimeSinceKill = 0f;
             //Logger<NarratorModPlugin>.Info($"killed someone"); 
         }
     }
@@ -33,6 +35,8 @@ public class PlayerControlPatches
 
         if (ShipStatus.Instance)
         {
+            TimeSinceKill += Time.deltaTime;
+            
             foreach (var room in ShipStatus.Instance.AllRooms)
             {
                 if (room.roomArea.OverlapPoint(playerPos))

@@ -18,7 +18,14 @@ public class TaskPatches
     [HarmonyPostfix]
     public static void OnTaskStart(Minigame __instance)
     {
-        if (__instance is EmergencyMinigame || __instance is TaskAdderGame) return;
+        PlanetSurveillanceMinigame? polusCams = __instance.TryCast<PlanetSurveillanceMinigame>();
+        SurveillanceMinigame? skeldAirshipCams = __instance.TryCast<SurveillanceMinigame>();
+        FungleSurveillanceMinigame? fungleCams = __instance.TryCast<FungleSurveillanceMinigame>();
+        if (Minigame.Instance is EmergencyMinigame or TaskAdderGame || polusCams != null || skeldAirshipCams != null || fungleCams != null)
+        {
+            IsDoingTask = false;
+            return;
+        }
         
         IsDoingTask = true;
         TimeSinceLast = 0f;
@@ -29,15 +36,15 @@ public class TaskPatches
     [HarmonyPostfix]
     public static void OnTaskClose(Minigame __instance)
     {
-        if (__instance is TaskAdderGame) return;
-        if (PlayerControl.LocalPlayer.Data.Role.TeamType == RoleTeamTypes.Impostor) return;
-        
-        if (IsDoingTask && TotalElapsed < 10f)
+        PlanetSurveillanceMinigame? polusCams = __instance.TryCast<PlanetSurveillanceMinigame>();
+        SurveillanceMinigame? skeldAirshipCams = __instance.TryCast<SurveillanceMinigame>();
+        FungleSurveillanceMinigame? fungleCams = __instance.TryCast<FungleSurveillanceMinigame>();
+        if (Minigame.Instance is EmergencyMinigame or TaskAdderGame  || polusCams != null || skeldAirshipCams != null || fungleCams != null)
         {
-            // took too short on task
-            //Logger<NarratorModPlugin>.Info($"fast task");
-            NarrationEvents.RaiseCrewmateEvent(CrewmateEvents.FastTask);
+            IsDoingTask = false;
+            return;
         }
+        if (PlayerControl.LocalPlayer.Data.Role.TeamType == RoleTeamTypes.Impostor) return;
 
         IsDoingTask = false;
         IdleTime = 0f;
@@ -53,7 +60,23 @@ public class TaskPatches
 
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CompleteTask))]
     [HarmonyPostfix]
-    public static void OnTaskComplete()
+    public static void OnTaskComplete(uint idx)
+    {
+        NetworkedPlayerInfo.TaskInfo task = PlayerControl.LocalPlayer.Data.FindTaskById(idx);
+        if (task.Complete)
+        {
+            if (IsDoingTask && TotalElapsed < 10f)
+            {
+                // took too short on task
+                //Logger<NarratorModPlugin>.Info($"fast task");
+                NarrationEvents.RaiseCrewmateEvent(CrewmateEvents.FastTask);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CompleteTask))]
+    [HarmonyPostfix]
+    public static void OnAllTasksComplete()
     {
         if (PlayerControl.LocalPlayer.AllTasksCompleted())
         {
@@ -73,7 +96,7 @@ public class TaskPatches
             TimeSinceLast += Time.deltaTime;
             TotalElapsed += Time.deltaTime;
             
-            if (TimeSinceLast > 10f)
+            if (TimeSinceLast > 20f)
             {
                 TimeSinceLast = 0f;
                 //Logger<NarratorModPlugin>.Info($"long task");
@@ -84,7 +107,7 @@ public class TaskPatches
         {
             IdleTime += Time.deltaTime;
             
-            if (IdleTime > 20f)
+            if (IdleTime > 50f)
             {
                 IdleTime = 0f;
                 //Logger<NarratorModPlugin>.Info($"no task");

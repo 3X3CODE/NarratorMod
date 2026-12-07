@@ -32,17 +32,14 @@ public class ConditionManager
         
         Logger<NarratorModPlugin>.Info($"Registered condition : {condition.GetType().Name}");
     }
-
-    /*public static void UnregisterCondition(INarrationCondition condition)
+    
+    public static void UnregisterAll()
     {
         foreach (var registered in RegisteredConditions)
         {
-            if (registered.GetType() == condition.GetType())
-            {
-                RegisteredConditions.Remove(registered);
-            }
+            registered.Unsubscribe();
         }
-    }*/
+    }
     
     public static void RegisterAllFromAssembly(Assembly? assembly = null)
     {
@@ -57,5 +54,11 @@ public class ConditionManager
                 RegisterCondition((INarrationCondition)Activator.CreateInstance(type));
             }
         }
+    }
+
+    public static void Dispose()
+    {
+        UnregisterAll();
+        RegisteredConditions.Clear();
     }
 }

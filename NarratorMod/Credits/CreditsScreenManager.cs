@@ -11,11 +11,15 @@ public sealed class CreditsScreenManager : MonoBehaviour
     // $ir Jackler(English), Hleb(Polish), Esto Sobrio(Spanish), Nolixo(German)
     private const string NARRATORS = "$ir Jackler(English)";
 
+    public static CreditsScreenManager? Instance;
+
     public static GameObject Additional;
     private static GameObject _puller;
 
     public void Awake()
     {
+        Instance = this;
+        
         TMP_FontAsset font = FindObjectOfType<VersionShower>().text.font;
 
         foreach (TextMeshPro tmp in GetComponentsInChildren<TextMeshPro>(true))
@@ -43,7 +47,7 @@ public sealed class CreditsScreenManager : MonoBehaviour
         
         if (Additional != null) Additional.SetActive(false);
         
-        GetPuller().SetActive(true);
+        GetPuller().SetActive(false);
         CreditsScreenPuller.Instance.Reset();
     }
 
@@ -89,5 +93,10 @@ public sealed class CreditsScreenManager : MonoBehaviour
         _puller.SetActive(false);
 
         return _puller;
+    }
+
+    public void Dispose()
+    {
+        Destroy(gameObject);
     }
 }

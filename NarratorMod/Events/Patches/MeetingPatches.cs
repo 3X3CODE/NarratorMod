@@ -104,6 +104,15 @@ public class MeetingPatches
                 NarrationEvents.RaiseMeetingEvent(MeetingEvents.VotedAsImpostor);
             }
         }
+        else if (!voteTie && !wasOverruled && player._object != PlayerControl.LocalPlayer)
+        {
+            if (player.Role.TeamType != RoleTeamTypes.Crewmate) return;
+            
+            if (PlayerControl.LocalPlayer.Data.Role.TeamType == RoleTeamTypes.Crewmate)
+            {
+                NarrationEvents.RaiseMeetingEvent(MeetingEvents.VoteCrew);
+            }
+        }
     }
 
     public static void Deteriorate()
@@ -113,7 +122,7 @@ public class MeetingPatches
             VoteTimer += Time.deltaTime;
             TotalElapsed += Time.deltaTime;
             
-            if (VoteTimer > 40f)
+            if (VoteTimer > 60f)
             {
                 NarrationEvents.RaiseMeetingEvent(MeetingEvents.VotingAlmostDone);
                 //Logger<NarratorModPlugin>.Info($"almost done voting"); //works

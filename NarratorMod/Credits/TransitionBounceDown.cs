@@ -2,6 +2,7 @@
 using UnityEngine;
 using BepInEx.Unity.IL2CPP.Utils;
 using System.Collections;
+using Il2CppInterop.Runtime.Attributes;
 
 namespace NarratorMod.Credits;
 
@@ -27,6 +28,7 @@ public class TransitionBounceDown : MonoBehaviour
     }
     
     // Repurposed from TransitionOpen
+    [HideFromIl2Cpp]
     private IEnumerator AnimateClose()
     {
         Vector3 vec = default(Vector3);
@@ -44,6 +46,7 @@ public class TransitionBounceDown : MonoBehaviour
         yield break;
     }
     
+    [HideFromIl2Cpp]
     private IEnumerator AnimateOpen()
     {
         Vector3 vec = default(Vector3);
