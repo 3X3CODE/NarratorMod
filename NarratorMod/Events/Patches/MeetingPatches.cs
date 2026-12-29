@@ -2,7 +2,6 @@
 using HarmonyLib;
 using InnerNet;
 using NarratorMod.Events.Enums;
-using Reactor.Utilities;
 using UnityEngine;
 
 namespace NarratorMod.Events.Patches;
@@ -29,7 +28,7 @@ public class MeetingPatches
     {
         if (__instance.IsClosedOrClosing) return;
         NarrationEvents.RaiseMeetingEvent(MeetingEvents.OpenChat);
-        //Logger<NarratorModPlugin>.Info($"chat opened"); 
+        //Info($"chat opened"); 
     }
     
     [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.Close))]
@@ -49,19 +48,19 @@ public class MeetingPatches
         {
             if (VoteTimer < 5f)
             {
-                //Logger<NarratorModPlugin>.Info($"fast vote"); // works
+                //Info($"fast vote"); // works
                 NarrationEvents.RaiseMeetingEvent(MeetingEvents.FastVote);
             }
             else if(TotalElapsed > GameOptionsManager.Instance.CurrentGameOptions.GetInt(Int32OptionNames.VotingTime) - 5)
             {
                 NarrationEvents.RaiseMeetingEvent(MeetingEvents.LateVote);
-                //Logger<NarratorModPlugin>.Info($"late vote");
+                //Info($"late vote");
             }
             
             if (suspectPlayerId == 253)
             { 
                 NarrationEvents.RaiseMeetingEvent(MeetingEvents.SkipVote);
-                //Logger<NarratorModPlugin>.Info($"skipped"); //works
+                //Info($"skipped"); //works
                 return;
             }
             
@@ -70,7 +69,7 @@ public class MeetingPatches
             if (playerById.Role.TeamType == RoleTeamTypes.Impostor &&
                 playerById2.Role.TeamType == RoleTeamTypes.Impostor)
             {
-                //Logger<NarratorModPlugin>.Info($"voted impostor"); //works
+                //Info($"voted impostor"); //works
                 NarrationEvents.RaiseMeetingEvent(MeetingEvents.VoteImpostor);
             }
         }
@@ -82,7 +81,7 @@ public class MeetingPatches
     {
         if (!MeetingHud.Instance.DidVote(PlayerControl.LocalPlayer.PlayerId))
         {
-            //Logger<NarratorModPlugin>.Info($"no vote"); //didnt work
+            //Info($"no vote"); //didnt work
             NarrationEvents.RaiseMeetingEvent(MeetingEvents.NoVote);
         }
     }
@@ -95,12 +94,12 @@ public class MeetingPatches
         {
             if (PlayerControl.LocalPlayer.Data.Role.TeamType == RoleTeamTypes.Crewmate)
             {
-                //Logger<NarratorModPlugin>.Info($"voted as crew"); //works
+                //Info($"voted as crew"); //works
                 NarrationEvents.RaiseMeetingEvent(MeetingEvents.VotedAsCrew);
             }
             if (PlayerControl.LocalPlayer.Data.Role.TeamType == RoleTeamTypes.Impostor)
             {
-                //Logger<NarratorModPlugin>.Info($"voted as impostor"); //works
+                //Info($"voted as impostor"); //works
                 NarrationEvents.RaiseMeetingEvent(MeetingEvents.VotedAsImpostor);
             }
         }
@@ -125,7 +124,7 @@ public class MeetingPatches
             if (VoteTimer > 60f)
             {
                 NarrationEvents.RaiseMeetingEvent(MeetingEvents.VotingAlmostDone);
-                //Logger<NarratorModPlugin>.Info($"almost done voting"); //works
+                //Info($"almost done voting"); //works
                 VoteTimer = 0f;
             }
         }

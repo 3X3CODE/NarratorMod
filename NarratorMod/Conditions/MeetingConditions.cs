@@ -1,7 +1,6 @@
 ﻿using NarratorMod.API;
 using NarratorMod.Events;
 using NarratorMod.Events.Enums;
-using Reactor.Utilities;
 
 namespace NarratorMod.Conditions;
 
@@ -34,6 +33,8 @@ public class MeetingConditions : INarrationCondition
                 NarratorRegistry.TriggerEvent($"Meeting.SkipVote");
                 break;
             case MeetingEvents.OpenChat:
+                int i = UnityEngine.Random.RandomRange(0, 5);
+                if (i != 3) return;
                 NarratorRegistry.TriggerEvent($"Meeting.OpenChat");
                 break;
             case MeetingEvents.OpenButton:

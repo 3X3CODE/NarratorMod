@@ -1,6 +1,5 @@
 ﻿using HarmonyLib;
 using NarratorMod.Events.Enums;
-using Reactor.Utilities;
 
 namespace NarratorMod.Events.Patches;
 
@@ -12,7 +11,7 @@ public class GameOverPatches
     public static void EndPatch(EndGameResult endGameResult)
     {
         //NarrationEvents.RaiseGameEnd(endGameResult.GameOverReason);
-        Logger<NarratorModPlugin>.Info($"Game over {endGameResult.GameOverReason}");
+        //Info($"Game over {endGameResult.GameOverReason}");
         switch (endGameResult.GameOverReason)
         {
             case GameOverReason.CrewmatesByVote:

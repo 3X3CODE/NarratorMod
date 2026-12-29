@@ -9,11 +9,22 @@ public class TaskConditions : INarrationCondition
     public void Subscribe()
     {
         NarrationEvents.OnCrewmateEvent += OnCrewmateEvent;
+        NarrationEvents.OnTaskInterrupted += OnTaskInterrupted;
     }
     
     public void Unsubscribe()
     {
         NarrationEvents.OnCrewmateEvent -= OnCrewmateEvent;
+        NarrationEvents.OnTaskInterrupted -= OnTaskInterrupted;
+    }
+
+    public void OnTaskInterrupted(TaskTypes? task)
+    {
+        int i = UnityEngine.Random.RandomRange(0, 10);
+        if (i == 5)
+        {
+            NarratorRegistry.TriggerEvent("TaskLines.freaky");
+        }
     }
     
     public void OnCrewmateEvent(CrewmateEvents crewEvent)

@@ -1,7 +1,6 @@
 ﻿using NarratorMod.API;
 using NarratorMod.Events;
 using NarratorMod.Events.Enums;
-using Reactor.Utilities;
 
 namespace NarratorMod.Conditions;
 
@@ -19,7 +18,7 @@ public class GameOverConditions : INarrationCondition
 
     public void OnGameOver(GameOverEvents reason)
     {
-        Logger<NarratorModPlugin>.Info($"Game over: {reason.ToString()}");
+        Info($"Game over: {reason.ToString()}");
         
         switch (reason)
         {

@@ -1,7 +1,5 @@
 ﻿using NarratorMod.API;
 using NarratorMod.Assets;
-using Reactor.Utilities;
-using Reactor.Utilities.Extensions;
 using UnityEngine;
 
 namespace NarratorMod.Extensions;
@@ -25,18 +23,18 @@ public abstract class BaseNarrator : INarrator
     
     public void AutoGenerateFromBundle()
     {
-        Logger<NarratorModPlugin>.Info($"Auto generating entries from bundle : {BundleId}");
+        Info($"Auto generating entries from bundle : {BundleId}");
         
         AssetBundle? bundle = AssetManager.LoadBundle(BundleId);
         if (bundle == null)
         {
-            Logger<NarratorModPlugin>.Error($"Failed to load AssetBundle: {BundleId}");
+            Error($"Failed to load AssetBundle: {BundleId}");
             return;
         }
 
         foreach (var assetPath in bundle.GetAllAssetNames())
         {
-            //Logger<NarratorModPlugin>.Info($"{assetPath}");
+            //Info($"{assetPath}");
             var clip = bundle.LoadAsset<NarrationEntry>(assetPath);
             
             string cleanPath = assetPath.Replace('\\', '/').ToLowerInvariant();
@@ -73,12 +71,12 @@ public abstract class BaseNarrator : INarrator
             }
         }
         
-        Logger<NarratorModPlugin>.Info($"Autogeneration complete");
+        Info($"Autogeneration complete. Registered {Database.EntryCount} entries");
     }
     
     private string GenerateKey(string[] segments)
     {
-        //Logger<NarratorModPlugin>.Info($"Generating key...");
+        //Info($"Generating key...");
         
         if (segments.Length < 4)
         {
@@ -95,7 +93,7 @@ public abstract class BaseNarrator : INarrator
 
         string key = string.Join(".", keySegments);
         
-        //Logger<NarratorModPlugin>.Info($"Clip generated: {key}");
+        //Info($"Clip generated: {key}");
 
         return key;
     }

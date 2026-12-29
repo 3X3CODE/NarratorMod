@@ -1,6 +1,5 @@
 ﻿using HarmonyLib;
 using NarratorMod.Events.Enums;
-using Reactor.Utilities;
 using UnityEngine;
 
 namespace NarratorMod.Events.Patches;
@@ -20,7 +19,20 @@ public class PlayerControlPatches
         {
             NarrationEvents.RaiseImpostorEvent(ImpostorEvents.Kill);
             TimeSinceKill = 0f;
-            //Logger<NarratorModPlugin>.Info($"killed someone"); 
+            //Info($"killed someone"); 
+        }
+    }
+    
+    [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.Die))]
+    [HarmonyPostfix]
+    public static void DiePatch(DeathReason reason)
+    {
+        if (reason == DeathReason.Kill)
+        {
+            NarrationEvents.RaiseTaskInterruped(TaskPatches.LastTask);
+
+            TaskPatches.IsDoingTask = false;
+            TaskPatches.LastTask = null;
         }
     }
     

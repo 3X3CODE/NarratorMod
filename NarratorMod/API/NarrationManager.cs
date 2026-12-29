@@ -2,7 +2,6 @@
 using NarratorMod.Components.Subtitles;
 using BepInEx.Unity.IL2CPP.Utils;
 using NarratorMod.Components.Settings;
-using Reactor.Utilities;
 using UnityEngine;
 
 namespace NarratorMod.API;
@@ -27,7 +26,7 @@ public static class NarrationManager
         if (!ShouldAddClips) return;
         if (clip?.Clip == null)
         {
-            Logger<NarratorModPlugin>.Warning($"Tried to queue narration '{clip?.Key}' with no audio clip.");
+            Warning($"Tried to queue narration '{clip?.Key}' with no audio clip.");
             return;
         }
 
@@ -39,7 +38,7 @@ public static class NarrationManager
         else
             Queue.Insert(insertIndex, item);
 
-        //Logger<NarratorModPlugin>.Info($"Queued narration '{clip.Key}' (priority {priority})");
+        //Info($"Queued narration '{clip.Key}' (priority {priority})");
     }
 
     public static void Dequeue(string key)
@@ -66,7 +65,7 @@ public static class NarrationManager
                     ShouldAddClips = false;
                     PlayClip(item.Clip);
                     if (SubtitleManager.Instance != null) SubtitleManager.Instance.StartSubtitle(item.Clip.Subtitle, NarratorRegistry.ActiveNarrator.Name, item.Clip.Clip.length);
-                    //Logger<NarratorModPlugin>.Info($"{item.Clip.Subtitle}");
+                    //Info($"{item.Clip.Subtitle}");
                     yield return new WaitForSeconds(item.Clip.Clip.length);
                     yield return AmongUsClient.Instance.StartCoroutine(SubtitleManager.Instance.EndSubtitleCoroutine());
                     OnClipFinished?.Invoke(item.Clip);
@@ -81,7 +80,7 @@ public static class NarrationManager
 
     private static void PlayClip(NarrationEntryNormal clip)
     {
-        Logger<NarratorModPlugin>.Info($"Playing narration '{clip.Key}'");
+        Info($"Playing narration '{clip.Key}'");
         _source = SoundManager.Instance.PlaySound(clip.Clip, false);
         OnClipStarted?.Invoke(clip);
     }

@@ -15,12 +15,12 @@ public class CameraPatches
 
         if (polusCams != null)
         {
-            Logger<NarratorModPlugin>.Info("Cams opened");
+            Info("Cams opened");
         }
 
         if (skeldAirshipCams != null)
         {
-            Logger<NarratorModPlugin>.Info("Cams opened");
+            Info("Cams opened");
         }
     }
     
@@ -33,12 +33,12 @@ public class CameraPatches
 
         if (polusCams != null)
         {
-            Logger<NarratorModPlugin>.Info("Cams closed");
+            Info("Cams closed");
         }
 
         if (skeldAirshipCams != null)
         {
-            Logger<NarratorModPlugin>.Info("Cams closed");
+            Info("Cams closed");
         }
     }
 }*/

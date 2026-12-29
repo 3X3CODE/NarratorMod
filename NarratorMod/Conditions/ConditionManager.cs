@@ -1,5 +1,4 @@
 ﻿using System.Reflection;
-using Reactor.Utilities;
 
 namespace NarratorMod.Conditions;
 
@@ -30,7 +29,7 @@ public class ConditionManager
         condition.Subscribe();
         RegisteredConditions.Add(condition);
         
-        Logger<NarratorModPlugin>.Info($"Registered condition : {condition.GetType().Name}");
+        Info($"Registered condition : {condition.GetType().Name}");
     }
     
     public static void UnregisterAll()

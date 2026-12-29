@@ -1,6 +1,5 @@
 ﻿using System.Reflection;
 using NarratorMod.Extensions;
-using Reactor.Utilities;
 
 namespace NarratorMod.Components.Subtitles;
 
@@ -15,7 +14,7 @@ public class SubtitleRegistry
         
         RegisteredSubtitles.Add(subtitle);
         
-        Logger<NarratorModPlugin>.Info($"Registered subtitle : {subtitle.GetType().Name}");
+        Info($"Registered subtitle : {subtitle.GetType().Name}");
         
         if (ActiveSubtitle == null) SetActiveSubtitle(subtitle);
     }
@@ -23,7 +22,7 @@ public class SubtitleRegistry
     public static void SetActiveSubtitle(ISubtitle subtitle)
     {
         ActiveSubtitle = subtitle;
-        Logger<NarratorModPlugin>.Info($"Set active subtitle : {subtitle.GetType().Name}");
+        Info($"Set active subtitle : {subtitle.GetType().Name}");
     }
 
     public static void SetNext(ISubtitle? subtitle = null)

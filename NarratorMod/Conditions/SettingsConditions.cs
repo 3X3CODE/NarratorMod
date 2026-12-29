@@ -19,11 +19,11 @@ public class SettingsConditions : INarrationCondition
 
     public void OnViewSettings()
     {
-        Logger<NarratorModPlugin>.Info($"You opened settings as a {AmongUsClient.Instance.AmHost}");
+        Info($"You opened settings as a {AmongUsClient.Instance.AmHost}");
     }
 
     public void OnChangeSetting(OptionBehaviour option)
     {
-        Logger<NarratorModPlugin>.Info("setting changed");
+        Info("setting changed");
     }
 }*/

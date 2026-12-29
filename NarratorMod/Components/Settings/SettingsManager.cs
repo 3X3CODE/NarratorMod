@@ -1,16 +1,12 @@
 ﻿using NarratorMod.API;
-using NarratorMod.Assets;
 using NarratorMod.Components.Subtitles;
 using NarratorMod.Extensions;
-using NarratorMod.Narrators;
-using Reactor.Utilities;
 using Reactor.Utilities.Attributes;
 using TMPro;
 using UnityEngine;
 
 namespace NarratorMod.Components.Settings;
 
-[RegisterInIl2Cpp]
 public class SettingsManager : MonoBehaviour
 {
     public SettingsManager(IntPtr ptr) : base(ptr) { }
@@ -71,7 +67,7 @@ public class SettingsManager : MonoBehaviour
         previousNarratorButton.OnClick.AddListener((Action)(NarratorRegistry.PreviousNarrator));
         playNarratorVoiceButton.OnClick.AddListener((Action)(PlayTrialAudio));
 
-        var exampleButton = HudManager.Instance.GameMenu.bugReportPopup.submitButton;
+        var exampleButton = HudManager.Instance.GameMenu.GetComponentInChildren<PassiveButton>();
         foreach (var btn in GetComponentsInChildren<PassiveButton>(true))
         {
             btn.ClickSound = exampleButton.ClickSound;
@@ -90,7 +86,7 @@ public class SettingsManager : MonoBehaviour
 
     public void PlayTrialAudio()
     {
-        Logger<NarratorModPlugin>.Info("Playing trial audio");
+        Info("Playing trial audio");
         NarratorRegistry.TriggerEvent("voice-trial");
     }
     

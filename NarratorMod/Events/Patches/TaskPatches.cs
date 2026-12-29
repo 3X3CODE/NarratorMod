@@ -1,7 +1,6 @@
 ﻿using HarmonyLib;
 using NarratorMod.API;
 using NarratorMod.Events.Enums;
-using Reactor.Utilities;
 using UnityEngine;
 
 namespace NarratorMod.Events.Patches;
@@ -12,7 +11,8 @@ public class TaskPatches
     private static float TimeSinceLast;
     private static float TotalElapsed;
     private static float IdleTime;
-    private static bool IsDoingTask;
+    public static bool IsDoingTask;
+    public static TaskTypes? LastTask;
     
     [HarmonyPatch(typeof(Minigame), nameof(Minigame.Begin))]
     [HarmonyPostfix]
@@ -30,6 +30,7 @@ public class TaskPatches
         IsDoingTask = true;
         TimeSinceLast = 0f;
         TotalElapsed = 0f;
+        if (__instance.MyNormTask != null) LastTask = __instance.MyNormTask.TaskType;
     }
     
     [HarmonyPatch(typeof(Minigame), nameof(Minigame.Close), new Type[0])]
@@ -50,6 +51,7 @@ public class TaskPatches
         IdleTime = 0f;
         TimeSinceLast = 0f;
         TotalElapsed = 0f;
+        LastTask = null;
 
         if (Minigame.Instance is ProcessDataMinigame downloadMinigame)
         {
@@ -68,10 +70,12 @@ public class TaskPatches
             if (IsDoingTask && TotalElapsed < 10f)
             {
                 // took too short on task
-                //Logger<NarratorModPlugin>.Info($"fast task");
+                //Info($"fast task");
                 NarrationEvents.RaiseCrewmateEvent(CrewmateEvents.FastTask);
             }
         }
+
+        LastTask = null;
     }
 
     [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CompleteTask))]
@@ -81,7 +85,7 @@ public class TaskPatches
         if (PlayerControl.LocalPlayer.AllTasksCompleted())
         {
             // all tasks completed
-            //Logger<NarratorModPlugin>.Info($"all tasks done");
+            //Info($"all tasks done");
             NarrationEvents.RaiseCrewmateEvent(CrewmateEvents.CompleteAllTasks);
         }
     }
@@ -99,7 +103,7 @@ public class TaskPatches
             if (TimeSinceLast > 20f)
             {
                 TimeSinceLast = 0f;
-                //Logger<NarratorModPlugin>.Info($"long task");
+                //Info($"long task");
                 NarrationEvents.RaiseCrewmateEvent(CrewmateEvents.LongTask);
             }
         }
@@ -110,7 +114,7 @@ public class TaskPatches
             if (IdleTime > 50f)
             {
                 IdleTime = 0f;
-                //Logger<NarratorModPlugin>.Info($"no task");
+                //Info($"no task");
                 NarrationEvents.RaiseCrewmateEvent(CrewmateEvents.NoTask);
             }
         }

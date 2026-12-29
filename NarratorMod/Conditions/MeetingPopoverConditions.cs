@@ -18,7 +18,7 @@ public class MeetingPopoverConditions : INarrationCondition
 
     public void OnMeetingPopoverOpen(bool open)
     {
-        Logger<NarratorModPlugin>.Info($"Meeting popover toggled {open}");
+        Info($"Meeting popover toggled {open}");
         
         if (open) NarratorRegistry.TriggerEvent("");
         else NarratorRegistry.TriggerEvent("");

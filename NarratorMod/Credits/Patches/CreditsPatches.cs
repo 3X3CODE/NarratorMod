@@ -1,8 +1,5 @@
-﻿
-using HarmonyLib;
+﻿using HarmonyLib;
 using NarratorMod.Assets;
-using NarratorMod.Credits;
-using Reactor.Utilities.Extensions;
 using UnityEngine;
 
 using Object = UnityEngine.Object;

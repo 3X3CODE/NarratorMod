@@ -1,11 +1,9 @@
-﻿using NarratorMod.Assets;
-using Reactor.Utilities.Attributes;
+﻿using Reactor.Utilities.Attributes;
 using TMPro;
 using UnityEngine;
 
 namespace NarratorMod.Credits;
 
-[RegisterInIl2Cpp]
 public sealed class CreditsScreenManager : MonoBehaviour
 {
     // $ir Jackler(English), Hleb(Polish), Esto Sobrio(Spanish), Nolixo(German)

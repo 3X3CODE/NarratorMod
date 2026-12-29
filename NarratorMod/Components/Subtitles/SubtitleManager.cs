@@ -1,15 +1,14 @@
 ﻿using System.Collections;
-using Reactor.Utilities.Attributes;
 using BepInEx.Unity.IL2CPP.Utils;
 using Il2CppInterop.Runtime.Attributes;
 using NarratorMod.Extensions;
 using NarratorMod.Assets;
+using Reactor.Utilities.Attributes;
 using TMPro;
 using UnityEngine;
 
 namespace NarratorMod.Components.Subtitles;
 
-[RegisterInIl2Cpp]
 public class SubtitleManager : MonoBehaviour
 {
     public SubtitleManager(IntPtr ptr) : base(ptr) { }

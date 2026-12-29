@@ -1,10 +1,8 @@
-﻿using System;
-using Reactor.Utilities.Attributes;
+﻿using Reactor.Utilities.Attributes;
 using UnityEngine;
 
 namespace NarratorMod.Credits;
 
-[RegisterInIl2Cpp]
 public class CreditsScreenPuller : MonoBehaviour
 {
     public static CreditsScreenPuller Instance;

@@ -1,8 +1,5 @@
-﻿using NarratorMod.Components;
-using NarratorMod.Components.Settings;
+﻿using NarratorMod.Components.Settings;
 using NarratorMod.Extensions;
-using Reactor.Utilities;
-using UnityEngine;
 
 namespace NarratorMod.API;
 
@@ -21,7 +18,7 @@ public class NarratorRegistry
 
         RegisteredNarrators.Add(narrator);
 
-        Logger<NarratorModPlugin>.Info($"Registered narrator : {narrator.Name}");
+        Info($"Registered narrator : {narrator.Name}");
         
         if (ActiveNarrator == null)
         {
@@ -33,7 +30,7 @@ public class NarratorRegistry
     {
         ActiveNarrator = narrator;
         if (SettingsManager.Instance != null) SettingsManager.Instance.UpdateNarrator();
-        Logger<NarratorModPlugin>.Info($"Set active narrator : {narrator.Name}");
+        Info($"Set active narrator : {narrator.Name}");
     }
     
     public static void NextNarrator()
@@ -111,7 +108,7 @@ public class NarratorRegistry
         NarrationEntryNormal? clip = ActiveNarrator.GetEntry(eventKey);
         if (clip == null)
         {
-            Logger<NarratorModPlugin>.Warning($"No narration entry found for key '{eventKey}'");
+            //Warning($"No narration entry found for key '{eventKey}'");
             return;
         }
 

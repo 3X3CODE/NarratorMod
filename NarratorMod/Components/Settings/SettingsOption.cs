@@ -1,11 +1,9 @@
-﻿using Reactor.Utilities;
-using Reactor.Utilities.Attributes;
+﻿using Reactor.Utilities.Attributes;
 using TMPro;
 using UnityEngine;
 
 namespace NarratorMod.Components.Settings;
 
-[RegisterInIl2Cpp]
 public class SettingsOption : MonoBehaviour
 {
     public SettingsOption(IntPtr ptr) : base(ptr) { }
@@ -53,6 +51,6 @@ public class SettingsOption : MonoBehaviour
 
         valueTMP.text = value;
         
-        Logger<NarratorModPlugin>.Info($"{OptionName} updated to {value}");
+        Info($"{OptionName} updated to {value}");
     }
 }

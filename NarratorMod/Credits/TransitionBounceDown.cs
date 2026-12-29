@@ -1,12 +1,11 @@
-﻿using Reactor.Utilities.Attributes;
-using UnityEngine;
+﻿using UnityEngine;
 using BepInEx.Unity.IL2CPP.Utils;
 using System.Collections;
 using Il2CppInterop.Runtime.Attributes;
+using Reactor.Utilities.Attributes;
 
 namespace NarratorMod.Credits;
 
-[RegisterInIl2Cpp]
 public class TransitionBounceDown : MonoBehaviour
 {
     public float duration = 1f;

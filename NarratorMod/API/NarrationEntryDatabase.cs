@@ -1,11 +1,12 @@
-﻿using Reactor.Utilities;
-
-namespace NarratorMod.API;
+﻿namespace NarratorMod.API;
 
 public class NarrationEntryDatabase
 {
     private Dictionary<string, NarrationEntryNormal> _entriesByExactKey = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, List<NarrationEntryNormal>> _groupedEntries = new(StringComparer.OrdinalIgnoreCase);
+
+    public int EntryCount => _entriesByExactKey.Count;
+    
     private Random _random = new();
 
     /// <summary>
@@ -18,7 +19,7 @@ public class NarrationEntryDatabase
         string cleanKey = entry.Key;
         _entriesByExactKey[cleanKey] = entry;
         
-        //Logger<NarratorModPlugin>.Info(cleanKey);
+        //Info(cleanKey);
         
         string groupKey = cleanKey;
         int lastUnderscore = cleanKey.LastIndexOf('.');
@@ -32,16 +33,16 @@ public class NarrationEntryDatabase
             _groupedEntries[groupKey] = new List<NarrationEntryNormal>();
         }
         _groupedEntries[groupKey].Add(entry);
-        //Logger<NarratorModPlugin>.Info(groupKey);
+        //Info(groupKey);
     }
 
     public NarrationEntryNormal GetEntry(string key)
     {
-        //Logger<NarratorModPlugin>.Info(key);
+        //Info(key);
         if (string.IsNullOrWhiteSpace(key)) return null;
         string clean = $"{NarratorRegistry.ActiveLanguage}.{key.ToLower()}";
 
-        //Logger<NarratorModPlugin>.Info(clean);
+        //Info(clean);
         
         // Direct match check
         if (_entriesByExactKey.TryGetValue(clean, out var exactMatch))

@@ -1,6 +1,5 @@
 ﻿using HarmonyLib;
 using NarratorMod.Events.Enums;
-using Reactor.Utilities;
 
 namespace NarratorMod.Events.Patches;
 
@@ -11,7 +10,7 @@ public class MeetingPopoverPatches
     [HarmonyPostfix]
     public static void OpenPatch()
     {
-        //Logger<NarratorModPlugin>.Info($"button opened");
+        //Info($"button opened");
         NarrationEvents.RaiseMeetingEvent(MeetingEvents.OpenButton);
     }
 }

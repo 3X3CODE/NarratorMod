@@ -1,13 +1,9 @@
-﻿using NarratorMod.API;
-using NarratorMod.Assets;
+﻿using NarratorMod.Assets;
 using NarratorMod.Components.Settings;
-using Reactor.Utilities.Attributes;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace NarratorMod.Components;
 
-[RegisterInIl2Cpp(new[] { typeof(IUsable) })]
 public class RadioConsole : MonoBehaviour
 {
     public RadioConsole(IntPtr ptr) : base(ptr)
@@ -54,7 +50,7 @@ public class RadioConsole : MonoBehaviour
         var playerControl = playerInfo.Object;
         var truePosition = playerControl.GetTruePosition();
 
-        couldUse = playerControl.CanMove && AmongUsClient.Instance.AmHost;
+        couldUse = playerControl.CanMove;
         canUse = couldUse;
 
         if (couldUse)
@@ -92,7 +88,7 @@ public class RadioConsole : MonoBehaviour
 
         for (int i = 0; i < target.GetChildCount(); i++)
         {
-            Transform child = transform.GetChild(i);
+            Transform child = target.GetChild(i);
             child.gameObject.layer = LayerMask.NameToLayer(layer);
             SetLayerRecursively(child, layer);
         }

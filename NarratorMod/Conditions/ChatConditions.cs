@@ -19,7 +19,7 @@ public class ChatConditions : INarrationCondition
 
     public void OnSendMessage(PlayerControl p, string text)
     {
-        Logger<NarratorModPlugin>.Info($"Player {p.name} said: {text}");
+        Info($"Player {p.name} said: {text}");
         
         if (MeetingHud.Instance && p == PlayerControl.LocalPlayer)
         {
@@ -35,11 +35,11 @@ public class ChatConditions : INarrationCondition
         {
             if (p == PlayerControl.LocalPlayer)
             {
-                Logger<NarratorModPlugin>.Info("You cleared someone");
+                Info("You cleared someone");
             }
             else if (DoesContainText(text, PlayerControl.LocalPlayer.name))
             {
-                Logger<NarratorModPlugin>.Info("Someone cleared you");
+                Info("Someone cleared you");
             }
         }
     }

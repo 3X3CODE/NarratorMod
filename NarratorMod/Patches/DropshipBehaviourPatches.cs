@@ -1,4 +1,7 @@
-﻿using HarmonyLib;
+﻿using System.Collections;
+using HarmonyLib;
+using Il2CppInterop.Runtime.Attributes;
+using BepInEx.Unity.IL2CPP.Utils;
 using NarratorMod.Assets;
 using NarratorMod.Components;
 using UnityEngine;
@@ -20,7 +23,16 @@ public class DropshipBehaviourPatches
         radio.transform.position = RadioPosition;
         radio.transform.localScale = new(0.1f, 0.1f, 1);
         radio.AddComponent<RadioConsole>();
-        __instance.DropShipSound = AssetManager.LoadAsset<AudioClip>("Lobby Music.mp3");
-        __instance.StartCoroutine(__instance.DelayPlayDropshipAmbience());
+        __instance.StartCoroutine(SwapLobbyMusic(__instance));
+    }
+
+    [HideFromIl2Cpp]
+    public static IEnumerator SwapLobbyMusic(LobbyBehaviour instance)
+    {
+        AudioClip music = AssetManager.LoadAsset<AudioClip>("Lobby Music.mp3");
+        instance.DropShipSound = music;
+        yield return instance.StartCoroutine(instance.DelayPlayDropshipAmbience());
+        SoundManager.Instance.StopNamedSound("MapTheme");
+        yield break;
     }
 }

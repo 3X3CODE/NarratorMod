@@ -16,6 +16,7 @@ public class HudManagerPatches
         GameObject obj = new GameObject("NMSubtitleManager");
         obj.transform.SetParent(__instance.transform);
         obj.AddComponent<SubtitleManager>();
+        obj.DontDestroyOnLoad();
 
         NarrationManager.ShouldAddClips = true;
         NarrationManager.ClearQueue();

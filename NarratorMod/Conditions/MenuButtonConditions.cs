@@ -20,6 +20,6 @@ public class MenuButtonConditions : INarrationCondition
     {
         NarratorRegistry.TriggerEvent("");
         
-        Logger<NarratorModPlugin>.Info($"Menu button clicked: {button}");
+        Info($"Menu button clicked: {button}");
     }
 }*/
