@@ -5,8 +5,8 @@
 <b>Narrator Mod is an Among Us mod that adds a narrator to narrate over your every move.</b>
 
 <p align="center">
-
-[![Starlight badge](https://img.shields.io/badge/Download%20On-Starlight-d3b65e?style=for-the-badge)](https://starlight.allofus.dev/mods/com.nm.narratormod)
+    
+[![Starlight badge](https://raw.githubusercontent.com/All-Of-Us-Mods/allofus.dev/refs/heads/master/static/images/starlight-badge.svg)](https://starlight.allofus.dev/mods/{YOUR MOD ID})
 </p>
 
 
