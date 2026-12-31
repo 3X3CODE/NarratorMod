@@ -6,7 +6,7 @@
 
 <p align="center">
     
-[![Starlight badge](https://raw.githubusercontent.com/All-Of-Us-Mods/allofus.dev/refs/heads/master/static/images/starlight-badge.svg)](https://starlight.allofus.dev/mods/{YOUR MOD ID})
+[![Starlight badge](https://raw.githubusercontent.com/All-Of-Us-Mods/allofus.dev/refs/heads/master/static/images/starlight-badge.svg)](https://starlight.allofus.dev/mods/com.nm.narratormod)
 </p>
 
 
